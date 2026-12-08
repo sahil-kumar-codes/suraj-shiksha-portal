@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer, ContactBar } from '@/components/institute';
 
 function NotFoundComponent() {
@@ -39,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -119,25 +115,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
-  useEffect(() => {
-    let active = true;
-    let cleanup: (() => void) | undefined;
-    void import('@/integrations/supabase/client').then(({ supabase }) => {
-      if (!active) return;
-      const { data } = supabase.auth.onAuthStateChange((event) => {
-        if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
-        void queryClient.cancelQueries({ queryKey: ['student-account'] });
-        queryClient.removeQueries({ queryKey: ['student-account'] });
-        queryClient.setQueryData(['viewer-session'], event === 'SIGNED_OUT' ? null : undefined);
-        void queryClient.invalidateQueries({ queryKey: ['viewer-session'] });
-        void router.invalidate();
-        if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
-      });
-      cleanup = () => data.subscription.unsubscribe();
-    });
-    return () => { active = false; cleanup?.(); };
-  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

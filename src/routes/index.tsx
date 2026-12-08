@@ -18,7 +18,7 @@ function Hero() {
       <div className="hero-content">
         <span className="eyebrow"><span /> SURAJ SHIKSHA · SUNLIGHT OF EDUCATION</span>
         <h1>Suraj Shiksha<br />Institute.<br /><em>Har Class. Har Chapter.<br />Ek Connected<br />Learning Journey.</em></h1>
-        <p className="hero-description">Interactive Study Kit for Classes 1st to 12th. Access Worksheets, Reference Books, Revision Notes, and Sample Papers.</p>
+        <p className="hero-description">Free interactive Study Kit for Classes 1st to 12th. Download Worksheets, Reference Books, Revision Notes, and Sample Papers — no sign-up needed.</p>
         <div className="hero-actions"><Button asChild variant="outline"><Link to="/contact">Book Free Demo <ArrowUpRight /></Link></Button></div>
         <div className="hero-note"><MapPin size={13} /> Roshanara Road, Delhi · Your neighbourhood learning partner</div>
       </div>

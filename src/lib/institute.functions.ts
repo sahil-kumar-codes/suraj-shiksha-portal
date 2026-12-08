@@ -9,16 +9,16 @@ export const getPublicData = createServerFn({method:'GET'}).handler(async()=>{
   const key=process.env['SUPABASE_PUBLISHABLE_KEY']; const url=process.env['SUPABASE_URL'];
   if(!key||!url) throw new Error('Study material service is unavailable.');
   const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(key.startsWith('sb_')&&h.get('Authorization')===`Bearer ${key}`)h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
-  const [f,catalog,freePaths]=await Promise.all([
+  const [f,catalog,allPaths]=await Promise.all([
     db.from('feedback_forms').select('questions,updated_at').eq('id','main').single(),
     db.rpc('list_public_study_catalog'),
-    db.from('study_resources').select('id,storage_path').eq('is_free',true),
+    db.from('study_resources').select('id,storage_path'),
   ]);
-  if(f.error||catalog.error||freePaths.error) throw new Error(f.error?.message||catalog.error?.message||freePaths.error?.message);
+  if(f.error||catalog.error||allPaths.error) throw new Error(f.error?.message||catalog.error?.message||allPaths.error?.message);
   return {
     questions:questionsSchema.parse(f.data.questions),
     version:String(f.data.updated_at),
-    resources:attachFreeResourcePaths(catalog.data??[],freePaths.data??[]),
+    resources:attachFreeResourcePaths(catalog.data??[],allPaths.data??[]),
   };
 });
 export const submitRequest=createServerFn({method:'POST'}).inputValidator((v:unknown)=>requestSchema.parse(v)).handler(async({data})=>{

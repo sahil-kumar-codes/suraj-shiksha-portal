@@ -19,8 +19,10 @@ export function attachFreeResourcePaths(
 ): PublicStudyResourceWithPath[] {
   const pathsById = new Map(freePaths.map(({ id, storage_path }) => [id, storage_path]));
 
+  // The Study Kit is fully free: every published PDF gets its file path so
+  // anyone can open it without sign-up or membership.
   return catalog.map((resource) => ({
     ...resource,
-    storage_path: resource.is_free ? pathsById.get(resource.id) ?? null : null,
+    storage_path: pathsById.get(resource.id) ?? null,
   }));
 }
