@@ -1,0 +1,23 @@
+# Website tasks
+- [x] Scope Class 11/12 memberships and storage access to one selected stream; verified signed-in selection/link flow and 27 rule tests. Full paid upper-class PDF flow awaits a real upper-class membership and PDF.
+- [x] Hide class purchase offers for active members and show accurate unlocked PDF badges; verified real Class 9 member PDF opening, non-member offer, mobile layout and sign-out reset.
+- [x] Add ₹100/month per-class membership page, student email-code accounts, UPI payment with admin approval, editable pricing and coupons, free/members-only PDFs.
+- [x] Restrict public settings/forms to their main rows and protect paid PDF file paths with class/stream membership access while retaining public catalogue details.
+- [ ] Enter the institute UPI ID in admin Pricing & coupons — needs the owner's UPI ID.
+- [ ] Verify a full student payment → admin approval → PDF unlock — awaits a real student sign-in and the owner's admin sign-in.
+- [x] Replace social/email admin sign-in controls with private username/password authentication.
+- [ ] Restore admin sign-in — profile and owner-role functions exist, but Auth user triggers are not registered; email confirmation is unverified.
+- [x] Restore the original photo hero and remove rejected videos and their stored assets.
+- [x] Build secure admin access, PDF upload/category management and private material-request notifications.
+- [ ] Verify signed-in admin PDF uploads, notifications and question edits — awaits the approved owner's first verified sign-in.
+- [x] Add the supplied 12-question feedback experience, one question per page, and editable question management with timed responses.
+- [ ] Connect feedback and admin subdomains — correct domain is surajshiksha.com; custom domains require a paid plan and DNS setup.
+- [x] Remove Study Kit descriptions, place guidance after circles, use slow continuous orbit, and compact the mobile contact bar.
+- [x] Create institute design, home page, and mobile navigation.
+- [x] Create rotating Study Kit and separate class/stream/subject material pages.
+- [x] Add contact and honest Why Us, Results, Reviews pages.
+- [x] Verify mobile and desktop layouts and study selection rules.
+- [x] Restore supplied hero, resource descriptions, philosophy and contact copy across existing pages.
+- [x] Apply uploaded logo and matching favicon; unify blue Study Kit circles and side arrows with yellow hover.
+- [x] Deliver the full extracted website text and verify the changed pages on desktop and mobile.
+- [ ] Publish original result statistics and named reviews — blocked until the institute confirms their authenticity.

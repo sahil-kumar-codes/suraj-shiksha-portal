@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
+import { ArrowUpRight } from 'lucide-react';
+import { pageHead } from '@/lib/study-kit';
+export const Route = createFileRoute('/reviews')({ head: () => pageHead('Reviews', 'Student and parent experiences at Suraj Shiksha Institute, Delhi.'), component: Reviews });
+function Reviews() { return <><div className="page-intro"><span className="eyebrow"><span /> STUDENT STORIES</span><h1>What Our Achievers Say</h1><p>Student & Parent Reviews</p></div><div className="page-content"><div className="notice"><h2>Your story belongs here.</h2><p>Student and parent reviews have not been published yet. Share your experience directly with the institute.</p><Button asChild><a href="https://wa.me/918800646398?text=Hello!%20I%20would%20like%20to%20share%20my%20experience%20at%20Suraj%20Shiksha%20Institute." target="_blank" rel="noreferrer">Share your experience <ArrowUpRight /></a></Button></div></div></>; }
